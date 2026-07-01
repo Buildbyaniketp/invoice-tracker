@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
+/*
+  Design tokens derived from the "Chitrarupa_Website" Figma file
+  (file 02CRIgorG0zlo9XcxjnVCQ). Warm editorial-studio palette: terracotta brand,
+  cocoa text, cream surfaces. Roboto for UI text, Fraunces for display headings.
+  Full reference: design.md
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf4ef; /* warm paper */
+  --foreground: #221a15; /* cocoa text */
+
+  --card: #ffffff;
+  --card-foreground: #221a15;
+
+  --muted: #f4e7df; /* soft cream surface */
+  --muted-foreground: #6c5c52; /* taupe secondary text */
+
+  --primary: #8b4f26; /* terracotta brand */
+  --primary-foreground: #fff7f1;
+  --primary-hover: #743f1d; /* darker terracotta */
+
+  --accent: #c2703a; /* lighter warm accent for highlights */
+
+  --border: #e9d9cd; /* warm light border */
+  --input: #e2d0c3;
+  --ring: #8b4f26;
+
+  --success: #38761d;
+  --success-foreground: #ffffff;
+  --warning: #b15c1a;
+  --warning-foreground: #ffffff;
+  --danger: #ba1a1a;
+  --danger-foreground: #ffffff;
+
+  --radius: 0.75rem;
+
+  /* warm-tinted elevation (cocoa-based, not gray) */
+  --shadow-color: 60 42 30;
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.05),
+    0 2px 6px -1px rgb(var(--shadow-color) / 0.08);
+  --shadow-md: 0 2px 4px -1px rgb(var(--shadow-color) / 0.06),
+    0 8px 20px -4px rgb(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 4px 8px -2px rgb(var(--shadow-color) / 0.08),
+    0 24px 48px -12px rgb(var(--shadow-color) / 0.18);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-display: var(--font-display-fr), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    /* atmospheric warm background: soft top-left glow over warm paper */
+    background-color: var(--background);
+    background-image:
+      radial-gradient(
+        1200px 600px at 12% -8%,
+        rgba(194, 112, 58, 0.1),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 100% 0%,
+        rgba(139, 79, 38, 0.07),
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(139, 79, 38, 0.18);
+    color: var(--foreground);
+  }
+
+  /* Tabular figures for money/dates so columns align */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Page-load reveal (used sparingly for orchestrated entrances) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .animate-rise {
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
+
+/* Print (Reports → Save as PDF): white page, keep token colors */
+@media print {
+  body {
+    background: #fff;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
